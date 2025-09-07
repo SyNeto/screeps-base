@@ -1,9 +1,9 @@
 /**
  * BaseRole class.
  * 
- * Abastract class that provides the base functionality for all roles.
+ * Abstract class that provides the base functionality for all roles.
  * 
- * Class resposabilities:
+ * Class responsibilities:
  * - Stores the creep reference to the creep executing the role.
  * - Manages the current state and configuration of the role.
  * - Provides methods to make transitions between states.
@@ -63,7 +63,8 @@ export default class BaseRole {
   }
 
   /**
-   * Get the creep target state from memory. 
+   * Set the creep target to memory. 
+   * @param {object} targetObject - The target object to set, or null to clear.
    * @type {void}
    */
   set target(targetObject) {
@@ -84,7 +85,7 @@ export default class BaseRole {
    * @returns {string} The initial state of the role.
    */
   getInitialState() {
-    throw new Error("Method 'getInialState' must be implemented in subclass.");
+    throw new Error("Method 'getInitialState' must be implemented in subclass.");
   }
 
   /**
@@ -119,7 +120,7 @@ export default class BaseRole {
    * 
    * It runs the current state's transition and run methods.
    * 
-   * @trows {Error} If the current state is not defined in the states configuration.
+   * @throws {Error} If the current state is not defined in the states configuration.
    * @returns {void}
    */
   run() {
