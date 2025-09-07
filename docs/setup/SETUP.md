@@ -22,33 +22,42 @@ This guide covers the setup and development workflow for the Screeps Bot project
    npm install
    ```
 
-3. **Configure build output**
+3. **Configure build targets**
    
-   Edit `rollup.config.js` to set your Screeps client path:
-   ```javascript
-   output: [
-     {
-       file: 'dist/main.js',
-       format: 'cjs',
-       sourcemap: true,
-       exports: 'named'
-     },
-     {
-       // Update this path to your Screeps client directory
-       file: '/path/to/your/screeps/client/default/main.js',
-       format: 'cjs',
-       sourcemap: true,
-       exports: 'named'
-     }
-   ]
+   Copy the configuration template and customize your paths:
+   ```bash
+   cp screeps.config.example.json screeps.config.json
+   ```
+   
+   Edit `screeps.config.json` to set your Screeps client paths:
+   ```json
+   {
+     "servers": [
+       {
+         "name": "local-dist",
+         "path": "dist/main.js",
+         "enabled": true
+       },
+       {
+         "name": "official-server",
+         "path": "/path/to/your/screeps/client/official/default/main.js",
+         "enabled": true
+       }
+     ]
+   }
    ```
 
    **Finding your Screeps client path:**
    - Open Screeps client
    - Look for "Open local folder" button in lower left corner
-   - Copy the path shown
+   - Copy the path shown and update it in `screeps.config.json`
 
    ![Setup Button](../img/setup_0001.png)
+   
+   **Multiple server support:**
+   - Enable/disable servers by setting `"enabled": true/false`
+   - Add as many servers as needed
+   - Build deploys to all enabled servers simultaneously
 
 4. **Start development**
    ```bash
@@ -60,7 +69,8 @@ This guide covers the setup and development workflow for the Screeps Bot project
 ### Build Process
 - **Development build**: `npm run build`
 - **Watch mode**: `npm run build --watch` (if configured)
-- Output goes to both `dist/` and your Screeps client directory
+- **Output**: Deploys to all enabled servers in `screeps.config.json`
+- **Configuration**: Managed via `screeps.config.json` (not tracked in git)
 
 ### Project Structure
 ```
@@ -101,8 +111,13 @@ screeps_base/
 - Check that all dependencies are installed: `npm install`
 - Verify Node.js version: `node --version`
 
+**Configuration file missing:**
+- Copy the template: `cp screeps.config.example.json screeps.config.json`
+- Update paths in the new config file
+
 **Code doesn't update in Screeps:**
-- Check that the output path in `rollup.config.js` is correct
+- Verify paths in `screeps.config.json` are correct
+- Check that target servers are `"enabled": true`
 - Ensure the Screeps client is running and connected
 - Try refreshing the Screeps client
 

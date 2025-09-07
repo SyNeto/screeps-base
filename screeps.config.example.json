@@ -1,0 +1,24 @@
+{
+  "servers": [
+    {
+      "name": "local-dist",
+      "path": "dist/main.js",
+      "enabled": true
+    },
+    {
+      "name": "official-server",
+      "path": "/path/to/your/screeps/client/official/default/main.js",
+      "enabled": false
+    },
+    {
+      "name": "local-server", 
+      "path": "/path/to/your/screeps/client/local/default/main.js",
+      "enabled": false
+    }
+  ],
+  "buildOptions": {
+    "format": "cjs",
+    "sourcemap": true,
+    "exports": "named"
+  }
+}
